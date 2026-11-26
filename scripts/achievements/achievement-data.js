@@ -42,7 +42,7 @@ export const ACHIEVEMENTS = {
 		icon: '🎮',
 		xp: 30,
 		tier: 'medium',
-		maxProgress: 5
+		maxProgress: 6
 	},
 	'deep-dive': {
 		id: 'deep-dive',
@@ -98,6 +98,33 @@ export const ACHIEVEMENTS = {
 		tier: 'hard',
 		maxProgress: 1
 	},
+	'last-ferry': {
+		id: 'last-ferry',
+		title: 'Made the Convoy',
+		description: 'Reach the army checkpoint in Last Ferry',
+		icon: '🚙',
+		xp: 30,
+		tier: 'hard',
+		maxProgress: 1
+	},
+	'last-ferry-ferry': {
+		id: 'last-ferry-ferry',
+		title: 'Made the Ferry',
+		description: 'Board the last ferry in Last Ferry',
+		icon: '⛴️',
+		xp: 40,
+		tier: 'hard',
+		maxProgress: 1
+	},
+	'last-ferry-plane': {
+		id: 'last-ferry-plane',
+		title: 'Made the Last Plane',
+		description: 'Get the car onto the last plane in Last Ferry',
+		icon: '✈️',
+		xp: 50,
+		tier: 'elite',
+		maxProgress: 1
+	},
 	'return-visitor': {
 		id: 'return-visitor',
 		title: 'Return Visitor',
@@ -132,7 +159,7 @@ export const ACHIEVEMENTS = {
 		icon: '💯',
 		xp: 150,
 		tier: 'elite',
-		maxProgress: 14
+		maxProgress: 17
 	}
 };
 

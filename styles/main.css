@@ -232,6 +232,20 @@
   display: block;
 }
 
+/* age label (self-rated under the German JMStV) next to a game */
+.age-label {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: 0.1em;
+}
+
 .badge {
   display: inline-block;
   background: rgba(255, 107, 53, 0.1);

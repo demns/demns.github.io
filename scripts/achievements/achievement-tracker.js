@@ -3,7 +3,8 @@ const GAME_PATHS = {
 	'./games/santa': 'santa',
 	'./games/tetris/www': 'tetris',
 	'./games/zombieFootball': 'zombie',
-	'./games/purrfectShot': 'purrfect'
+	'./games/purrfectShot': 'purrfect',
+	'./games/drive': 'drive'
 };
 
 const STORAGE_KEYS = {
@@ -12,7 +13,10 @@ const STORAGE_KEYS = {
 	TETRIS_SCORE: 'tetris_highscore',
 	TETRIS_4LINE: 'tetris_4line_cleared',
 	TTT_WINS: 'ttt_wins',
-	SANTA_COMPLETE: 'santa_complete'
+	SANTA_COMPLETE: 'santa_complete',
+	LAST_FERRY: 'lastferry_convoy',
+	LAST_FERRY_FERRY: 'lastferry_ferry',
+	LAST_FERRY_PLANE: 'lastferry_plane'
 };
 
 const THRESHOLDS = {
@@ -184,6 +188,18 @@ export class AchievementTracker {
 		if (type === 'santa-complete') {
 			this.system.unlock('santa-helper');
 		}
+
+		if (type === 'lastferry-convoy') {
+			this.system.unlock('last-ferry');
+		}
+
+		if (type === 'lastferry-ferry') {
+			this.system.unlock('last-ferry-ferry');
+		}
+
+		if (type === 'lastferry-plane') {
+			this.system.unlock('last-ferry-plane');
+		}
 	}
 
 	pollGameScores() {
@@ -192,6 +208,7 @@ export class AchievementTracker {
 				this.checkTetrisScore();
 				this.checkTicTacToeWins();
 				this.checkSantaComplete();
+				this.checkLastFerry();
 			} catch (e) {}
 		}, THRESHOLDS.POLL_INTERVAL);
 	}
@@ -211,6 +228,18 @@ export class AchievementTracker {
 			this.system.unlock('tic-tac-pro');
 		} else if (wins > 0) {
 			this.system.setProgress('tic-tac-pro', wins);
+		}
+	}
+
+	checkLastFerry() {
+		if (localStorage.getItem(STORAGE_KEYS.LAST_FERRY) === 'true') {
+			this.system.unlock('last-ferry');
+		}
+		if (localStorage.getItem(STORAGE_KEYS.LAST_FERRY_FERRY) === 'true') {
+			this.system.unlock('last-ferry-ferry');
+		}
+		if (localStorage.getItem(STORAGE_KEYS.LAST_FERRY_PLANE) === 'true') {
+			this.system.unlock('last-ferry-plane');
 		}
 	}
 

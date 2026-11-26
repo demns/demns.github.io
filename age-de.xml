@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<age-declaration>
+<ageblock-basic>
+<age-issuer>samsonau.net</age-issuer>
+<last-change>2026-11-22</last-change>
+<country>de</country>
+<label-version>1.0</label-version>
+<revisit-after>always</revisit-after>
+</ageblock-basic>
+<ageblock-labeltype>
+<xmlfile>true</xmlfile>
+<httpheader>false</httpheader>
+<htmlmeta>false</htmlmeta>
+<label-z>false</label-z>
+<default-age>0</default-age>
+</ageblock-labeltype>
+<ageblock-labeltype-definition>
+<labeltype-xmlfile>
+<label class="default">
+<min-age>0</min-age>
+<default-age>0</default-age>
+</label>
+<label class="lastferry">
+<unit>Last Ferry, browser game (Ab 16: Gewalt, Horror)</unit>
+<scope>samsonau.net/games/drive/</scope>
+<protocol>all</protocol>
+<age>16</age>
+</label>
+<label class="lastferry-sub">
+<unit>Last Ferry, browser game (Ab 16: Gewalt, Horror)</unit>
+<scope>*.samsonau.net/games/drive/</scope>
+<protocol>all</protocol>
+<age>16</age>
+</label>
+</labeltype-xmlfile>
+</ageblock-labeltype-definition>
+</age-declaration>
