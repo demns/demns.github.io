@@ -106,14 +106,14 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
    took a UHD 630 at 4K from 60 to ~45 fps on the day screen; a denser background reads the same over a night scene */
 .panel { background: var(--panel); border: 1px solid var(--line); }
 /* day screen: the heading and the notes in one left column, kept clear of the panel on the right */
-.camp-left { position: absolute; left: 28px; top: 22px; bottom: 96px; width: calc(100vw - min(470px, 44vw) - 90px); max-width: 640px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.camp-left { position: absolute; left: 28px; top: 22px; bottom: 96px; width: calc(100% - min(470px, 44%) - 90px); max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
 .camp-head { text-transform: uppercase; letter-spacing: 0.08em; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
 .camp-head .n { font-size: 34px; font-weight: 600; }
 .camp-head .s { color: var(--dim); font-size: 15px; }
 .camp-stock { position: absolute; right: 28px; top: 16px; text-align: right; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
 .camp-stock .big { font-size: 40px; font-weight: 600; }
 .camp-stock .sub { color: var(--dim); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
-.notes { max-width: 360px; display: grid; gap: 6px; align-content: start; }
+.notes { max-width: 372px; display: grid; gap: 6px; align-content: start; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 12px; }
 .notes div { font-size: 15px; color: #d8dde8; background: rgba(8, 12, 20, 0.6); padding: 6px 12px; border-left: 2px solid var(--amber); letter-spacing: 0.02em; }
 .side { position: absolute; right: 24px; top: 108px; bottom: 96px; width: min(470px, 44vw); display: flex; flex-direction: column; }
 .tabs { display: flex; border-bottom: 1px solid var(--line); }
@@ -121,8 +121,10 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .tabs button.on { color: var(--ink); border-bottom-color: var(--amber); }
 .tabs button .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-left: 6px; vertical-align: middle; }
 .list { overflow-y: auto; padding: 8px 14px 14px; flex: 1; }
-/* a list that may scroll fades out at the bottom, so it reads as 'more below' */
-@media (max-height: 900px) { .list, .camp-left { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); } }
+/* a list with more below fades out at the bottom (game.js _scrollHints sets .more; scrolled to the end: no fade) */
+.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+/* thin dark scrollbars next to the text, not the system's white ones */
+#screen, #screen * { scrollbar-width: thin; scrollbar-color: rgba(150, 180, 255, 0.35) transparent; }
 .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 4px; border-bottom: 1px solid rgba(150, 180, 255, 0.08); align-items: center; }
 .item .nm { font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; }
 .item .ds { color: var(--dim); font-size: 13.5px; letter-spacing: 0.02em; grid-column: 1; }
