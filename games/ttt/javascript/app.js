@@ -94,7 +94,7 @@ export const TTTApplication = {
       const cell = this.gameBoard.querySelector(`[data-index='${index}']`);
       const symbolClass = symbol === this.X ? 'cross' : 'circle';
       const symbolSvg = symbol === this.X ? this.svgCross : this.svgCircle;
-      cell.innerHTML = this.svgOpenTag.replace('>', ` class="${symbolClass}">`) + symbolSvg + this.svgCloseTag;
+      cell.innerHTML = this.svgOpenTag.slice(0, -1) + ` class="${symbolClass}">` + symbolSvg + this.svgCloseTag;
       cell.setAttribute('aria-label', `Cell ${index + 1}, occupied by ${symbol}`);
 
       const moveCount = this.boardState.filter(p => p !== '').length;

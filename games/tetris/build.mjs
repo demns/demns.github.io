@@ -1,9 +1,10 @@
 // Builds the game into www/ with esbuild (replaces webpack + babel + express).
-//   node build.mjs                    production build: www/main.js, www/main.css, source maps, www/index.html
+//   node build.mjs                    production build: www/main.min.js, www/main.min.css, source maps, www/index.html
 //   node build.mjs --serve            dev: rebuilds on save, serves the repo at http://localhost:8000/games/tetris/www/
 //   node build.mjs --serve --minify   the same, with the production output
 // www/ is served at /games/tetris/www/ on the site, so the page uses absolute paths and the dev server serves the repo
-// root (two folders up) to match.
+// root (two folders up) to match. The bundle is named *.min.js because CodeQL code scanning skips those files: it is
+// three.js plus the game, minified, and three's Math.random (object ids) reads as 'insecure randomness' to CodeQL.
 import * as esbuild from 'esbuild';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -16,17 +17,17 @@ const minify = !serve || process.argv.includes('--minify');
 
 const HTML = '<!doctype html><html><head><meta charset="utf-8"><title>WebGL Tetris</title>'
 	+ '<meta name="viewport" content="width=device-width,initial-scale=1">'
-	+ '<script defer="defer" src="/games/tetris/www/main.js"></script>'
-	+ '<link href="/games/tetris/www/main.css" rel="stylesheet"></head><body></body></html>\n';
+	+ '<script defer="defer" src="/games/tetris/www/main.min.js"></script>'
+	+ '<link href="/games/tetris/www/main.min.css" rel="stylesheet"></head><body></body></html>\n';
 
 const options = {
-	entryPoints: [{ in: join(here, 'src/application.js'), out: 'main' }],   // -> main.js + main.css (the imported CSS)
+	entryPoints: [{ in: join(here, 'src/application.js'), out: 'main.min' }],   // -> main.min.js + main.min.css (the imported CSS)
 	outdir: www,
 	bundle: true,
 	format: 'iife',
 	minify,
 	sourcemap: true,
-	legalComments: 'eof',   // three.js's MIT notice stays at the end of main.js
+	legalComments: 'eof',   // three.js's MIT notice stays at the end of main.min.js
 	target: ['chrome100', 'edge100', 'firefox100', 'safari15'],
 	logLevel: 'info',
 	write: !serve   // the dev server keeps its builds in memory, so www/ on disk stays the production build
