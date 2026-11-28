@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Last Ferry">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Last Ferry</title>
 <meta name="description" content="Drive a hybrid crossover through the night: out of a dead city to the army convoy, down the coast to the last ferry, off the island on the last plane. Siphon fuel, strip wrecks for scrap, rescue survivors.">
 <meta name="theme-color" content="#0b1320">
@@ -85,6 +88,15 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .title h1 { font-size: clamp(54px, 8vw, 104px); line-height: 0.92; margin: 0 0 6px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.8); }
 .title h1 span { color: var(--amber); }
 .title .tag { color: var(--dim); font-size: 19px; margin-bottom: 30px; letter-spacing: 0.04em; }
+.title .offline { font-size: 13px; letter-spacing: 0.03em; color: var(--dim, #8a97b4); margin-top: 10px; line-height: 1.45; }
+.title .offline b { color: #9be39b; font-weight: 400; }
+.offline-help p, .offline-help li { color: #cdd4e2; line-height: 1.5; margin: 0 0 8px; }
+.offline-help h3 { margin: 16px 0 6px; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--amber); }
+.offline-help ol { margin: 0; padding-left: 22px; }
+.offline-help b { color: var(--ink); font-weight: 500; }
+.offline-help .offline { margin: 4px 0 6px; color: var(--dim); }
+.offline-help .offline b { color: #9be39b; font-weight: 400; }
+.offline-help .dim { color: var(--dim); margin-top: 14px; }
 .title .best { color: var(--amber); font-size: 15px; letter-spacing: 0.04em; margin: -16px 0 22px; }
 .title .age { display: flex; align-items: center; gap: 10px; margin: -12px 0 24px; }
 .title .age b { display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid #fff; border-radius: 6px; font-size: 21px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.55); }
