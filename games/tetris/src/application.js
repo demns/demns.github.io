@@ -1,4 +1,4 @@
-require("./styles/app.css");
+import './styles/app.css';
 
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';

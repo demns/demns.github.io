@@ -1,4 +1,4 @@
-import { isBelowFloor } from './collision';
+import collision, { isBelowFloor } from './collision';
 
 /**
  * Creates a ghost (preview) piece showing where the current piece will land
@@ -33,9 +33,6 @@ export function createGhostPiece(currentPiece, collidableMeshList, scene) {
  */
 export function updateGhostPiece(ghost, currentPiece, collidableMeshList, scene) {
 	if (!ghost || !currentPiece) return;
-
-	// Import collision function
-	const collision = require('./collision').default;
 
 	// Copy position and rotation from current piece
 	ghost.position.copy(currentPiece.position);
