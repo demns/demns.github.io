@@ -284,8 +284,25 @@ input[type=range] { accent-color: var(--amber); }
 
 <noscript><p style="color:#ccd;font:16px sans-serif;padding:24px">Last Ferry needs JavaScript and WebGL 2. Drive a hybrid crossover through the night: out of a dead city to the army convoy, down the coast to the last ferry, off the island on the last plane. Siphon fuel, strip wrecks for scrap, rescue survivors.</p></noscript>
 <script>
-// offline play after the first visit (https only; harmless elsewhere)
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+window.LAST_FERRY_VERSION = '0.5.2';
+// Offline play after the first visit (https only). After an update the saved copy runs once while the new version is
+// saved in the background; when the new one takes over, the page reloads into it, but never in the middle of a night
+// or on its results (it waits for the day screen, the map or the title).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const had = !!navigator.serviceWorker.controller;
+  let done = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || done) return;
+    const go = () => {
+      const s = window.__fumes && window.__fumes.state;
+      if (['run', 'paused', 'ending', 'results'].includes(s)) return setTimeout(go, 3000);
+      done = true; location.reload();
+    };
+    go();
+  });
+  // and ask for a new version on every visit (the browser's own check on navigation can be skipped or delayed)
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').then((r) => r.update()).catch(() => {}));
+}
 </script>
 </body>
 </html>
