@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Last Ferry">
@@ -216,6 +216,13 @@ html.touchable, html.touchable body { touch-action: manipulation; -webkit-user-s
 /* held upright, a touch device gets a 'turn it' screen (the game is laid out for landscape) */
 .rotate { display: none; position: fixed; inset: 0; z-index: 50; background: #070a10; color: var(--ink); align-items: center; justify-content: center; text-align: center; font: 500 22px Oswald, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .rotate b { display: block; font-size: 64px; font-weight: 400; color: var(--amber); margin-bottom: 12px; }
+.rotate .btn { display: flex; margin: 26px auto 0; font-size: 18px; }
+/* the full-screen buttons: touch devices only, not while full screen or installed, not where the browser can't */
+.fs-btn { display: none !important; }
+html.touchable .fs-btn { display: inline-flex !important; }
+html.touchable .rotate .fs-btn { display: flex !important; }
+html.is-fs .fs-btn, html.no-fs .fs-btn { display: none !important; }
+@media (display-mode: fullscreen), (display-mode: standalone) { html .fs-btn { display: none !important; } }
 @media (orientation: portrait) and (any-pointer: coarse) { .rotate { display: flex; } }
 
 @media (max-height: 640px) {
@@ -229,6 +236,29 @@ html.touchable, html.touchable body { touch-action: manipulation; -webkit-user-s
 
 .fps { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: pre; text-align: center; font-size: 12px; color: #8fe39a; background: rgba(0,0,0,0.5); padding: 2px 8px; letter-spacing: 0.06em; pointer-events: none; z-index: 5; }
 input[type=range] { accent-color: var(--amber); }
+
+/* phones in landscape (game.js _uiScale: body.phone, the screens laid out for 480 px of height and scaled to fit;
+   the touch pads aren't scaled, so they get their own phone sizes here). Galaxy S23: 780x360 in full screen. */
+.phone .title { top: 50%; transform: translateY(-50%); max-width: 620px; }
+.phone .title h1 { font-size: 60px; margin-bottom: 4px; }
+.phone .title .tag { font-size: 16px; margin-bottom: 14px; }
+.phone .title .age { margin: -4px 0 14px; }
+.phone .title .small-print { display: none; }
+.phone .modal, .phone .results { max-height: 94%; overflow-y: auto; }
+.phone .modal { width: min(600px, 92%); padding: 18px 22px; }
+.phone .t-back, .phone .t-fwd { width: 76px; height: 76px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+.phone .t-back { left: calc(16px + env(safe-area-inset-left)); }
+.phone .t-fwd { left: calc(102px + env(safe-area-inset-left)); }
+.phone .t-brake { width: 66px; height: 66px; left: calc(21px + env(safe-area-inset-left)); bottom: calc(102px + env(safe-area-inset-bottom)); }
+.phone .t-gas { width: 100px; height: 100px; right: calc(16px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); font-size: 16px; }
+.phone .t-boost { width: 70px; height: 70px; right: calc(128px + env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom)); }
+.phone .touch [data-k] { font-size: 12px; letter-spacing: 0.08em; }
+.phone .touch .pad b { font-size: 24px; }
+.phone .touch .pad small { font-size: 9px; }
+.phone .touch .tiny { width: 42px; height: 42px; top: auto; bottom: calc(126px + env(safe-area-inset-bottom)); font-size: 9px; letter-spacing: 0.06em; }
+.phone .t-pause { right: calc(16px + env(safe-area-inset-right)); font-size: 12px; }
+.phone .t-ev { right: calc(66px + env(safe-area-inset-right)); }
+.phone .t-lights { right: calc(116px + env(safe-area-inset-right)); font-size: 8px; }
 </style>
 </head>
 <body>
@@ -248,7 +278,7 @@ input[type=range] { accent-color: var(--amber); }
     <div class="tiny t-ev" data-k="ev">EV</div>
     <div class="tiny t-lights" data-k="lights">Lights</div>
   </div>
-  <div class="rotate"><div><b>⟲</b>Turn it sideways to play</div></div>
+  <div class="rotate"><div><b>⟲</b>Turn it sideways to play<button class="btn fs-btn" data-fs>⛶ Full screen</button></div></div>
 </div>
 <script src="game.js"></script>
 
