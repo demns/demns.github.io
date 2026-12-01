@@ -1,4 +1,4 @@
-# Last Ferry — web package (v0.5.2)
+# Last Ferry — web package (v0.6.0)
 
 A side-view night driving game: get a hybrid crossover out of a dead city and onto the army convoy before it
 leaves after night 10. Every night starts where the last one ended. Siphon parked cars, strip wrecks for scrap,
@@ -16,7 +16,7 @@ cookies and has no tracking. The journey is saved only in the player's browser.
 | `manifest.webmanifest`, `sw.js`, `icons/` | Install as an app and play offline after the first visit (https only). |
 | `og-image.png` | 1200×630 preview picture for shared links. |
 | `screenshots/` | Four 1280×720 screenshots. |
-| `LICENSE-Oswald.txt` | Licence of the embedded Oswald font (SIL Open Font License 1.1). Keep it with the game. |
+| `LICENSE-Big-Shoulders.txt`, `LICENSE-Overpass.txt` | Licences of the embedded Big Shoulders Display and Overpass fonts (SIL Open Font License 1.1). Keep them with the game. |
 | `LICENSE-three.js.txt`, `LICENSE-planck.js.txt` | MIT licences of the bundled libraries. Keep them with the game. |
 
 The page must be served over http(s); opening `index.html` straight from disk won't load the packs.

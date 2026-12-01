@@ -1,6 +1,6 @@
 // Last Ferry service worker: makes the game work offline after the first visit.
 // When you upload a new version, change CACHE (bump the version) so players get the update.
-const CACHE = 'last-ferry-v0.5.2';
+const CACHE = 'last-ferry-v0.6.0';
 const FILES = ['./', 'index.html', 'game.js', 'pack-models.js', 'pack-sfx.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 // cache: 'reload' so an update saves the new files, not copies the browser still holds from the last visit
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
