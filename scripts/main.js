@@ -1,4 +1,4 @@
-import { initParticles, animateParticles, resizeCanvas } from './particle-system.js';
+import { isSnowSeason, startSnow } from './snow.js';
 import { initEasterEggs } from './easter-eggs.js';
 import { AchievementSystem } from './achievements/achievement-system.js';
 import { AchievementUI } from './achievements/achievement-ui.js';
@@ -23,11 +23,6 @@ for (const key of requiredElements) {
   }
 }
 
-const ctx = els.canvas.getContext('2d');
-if (!ctx) {
-  throw new Error('Canvas context not supported');
-}
-
 const state = {
   nameClicks: 0,
   roleClicks: 0,
@@ -39,11 +34,9 @@ const state = {
   foundEggs: new Set()
 };
 
-resizeCanvas(els.canvas);
-window.addEventListener('resize', () => resizeCanvas(els.canvas));
-
-const particles = initParticles(els.canvas);
-animateParticles(els.canvas, ctx, particles);
+if (isSnowSeason()) {
+  startSnow(els.canvas);
+}
 
 initEasterEggs(els, state);
 

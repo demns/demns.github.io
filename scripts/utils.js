@@ -14,8 +14,8 @@ export function addAccessibleClickHandler(element, handler) {
 
 export function updateFooterText(footerEl, foundCount, total) {
   if (foundCount === total) {
-    footerEl.textContent = `Made with 🧡 in Berlin · 🎉 All easter eggs found!`;
+    footerEl.textContent = 'Made in Berlin · All easter eggs found';
   } else {
-    footerEl.textContent = `Made with 🧡 in Berlin · 🎮 ${foundCount}/${total} easter eggs found`;
+    footerEl.textContent = `Made in Berlin · ${foundCount}/${total} easter eggs found`;
   }
 }

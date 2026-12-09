@@ -59,15 +59,9 @@
   margin-bottom: 0.75rem;
   letter-spacing: -0.02em;
   cursor: pointer;
-  transition: transform 0.3s, color 0.3s;
   display: inline-block;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-.title:hover {
-  transform: scale(1.05) rotate(-2deg);
-  color: var(--accent);
 }
 
 .role {
@@ -75,13 +69,9 @@
   color: var(--muted);
   margin-bottom: 0.5rem;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: color 0.3s;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-.role:hover {
-  color: var(--accent);
 }
 
 .location {
@@ -101,71 +91,36 @@
   color: var(--accent);
   text-decoration: none;
   font-size: 0.95rem;
-  transition: all 0.3s;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  position: relative;
-  opacity: 0.75;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0.25rem;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  transition: all 0.3s;
-  transform: translateX(-50%);
+  padding: 0.5rem 0;
 }
 
 .nav-link:hover {
-  opacity: 1;
-}
-
-.nav-link:hover::after {
-  width: calc(100% - 2rem);
+  color: var(--hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .main {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 3rem;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .main {
     grid-template-columns: 1fr 1fr;
+    gap: 4rem;
   }
 }
 
-.section {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 2rem;
-  transition: all 0.3s;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.section:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.15);
-  border-color: var(--accent);
-}
-
 .section-title {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  user-select: none;
-  transition: color 0.3s;
-}
-
-.section:hover .section-title {
-  color: var(--accent);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .visually-hidden {
@@ -186,27 +141,6 @@
 
 .list-item {
   margin-bottom: 1.25rem;
-  padding-left: 1.8rem;
-  position: relative;
-  transition: transform 0.2s;
-}
-
-.list-item:hover {
-  transform: translateX(8px);
-}
-
-.list-item::before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  top: 0.1rem;
-  transition: transform 0.3s;
-  color: var(--accent);
-  font-weight: bold;
-}
-
-.list-item:hover::before {
-  transform: translateX(4px);
 }
 
 .link {
@@ -222,14 +156,9 @@
 }
 
 .meta {
+  display: block;
   color: var(--muted);
   font-size: 0.9rem;
-  margin-top: 0.25rem;
-}
-
-.meta-link {
-  text-decoration: none;
-  display: block;
 }
 
 /* age label (self-rated under the German JMStV) next to a game */
@@ -244,23 +173,6 @@
   font-weight: 600;
   line-height: 1.5;
   vertical-align: 0.1em;
-}
-
-.badge {
-  display: inline-block;
-  background: rgba(255, 107, 53, 0.1);
-  color: var(--accent);
-  padding: 0.2rem 0.6rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  margin-left: 0.5rem;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
 }
 
 .footer {
@@ -293,12 +205,10 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  font-size: 3rem;
+  font-size: 2rem;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: transform 0.3s;
   z-index: 1000;
-  animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   background: transparent;
@@ -312,13 +222,8 @@
   border-radius: 50%;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
 .easter-egg:hover, .easter-egg:active {
-  transform: scale(1.2) rotate(15deg);
+  transform: scale(1.1);
 }
 
 .falling-item {
@@ -405,23 +310,13 @@
     font-size: 2rem;
   }
 
-  .section {
-    padding: 1.5rem;
-  }
-
   .nav {
     gap: 1rem;
-  }
-
-  .nav-link {
-    font-size: 0.9rem;
-    padding: 0.4rem 0.8rem;
   }
 
   .easter-egg {
     bottom: 1rem;
     right: 1rem;
-    font-size: 2.5rem;
   }
 }
 
