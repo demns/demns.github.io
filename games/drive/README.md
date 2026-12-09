@@ -1,4 +1,4 @@
-# Last Ferry — web package (v0.6.0)
+# Last Ferry — web package (v0.6.1)
 
 A side-view night driving game: get a hybrid crossover out of a dead city and onto the army convoy before it
 leaves after night 10. Every night starts where the last one ended. Siphon parked cars, strip wrecks for scrap,
