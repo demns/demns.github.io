@@ -546,6 +546,38 @@
 	}
 }
 
+/* Phones: a small tracker above the name that scrolls away with the page */
+@media (max-width: 640px) {
+	#achievement-tracker {
+		position: absolute;
+		top: 8px;
+		left: 8px;
+		padding: 5px 10px;
+		gap: 6px;
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	/* small to look at, still easy to tap */
+	#achievement-tracker::after {
+		content: '';
+		position: absolute;
+		inset: -8px;
+	}
+
+	.tracker-icon {
+		font-size: 13px;
+	}
+
+	.tracker-expand {
+		display: none;
+	}
+
+	.container {
+		padding-top: 3.5rem;
+	}
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
 	#achievement-tracker,
